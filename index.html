@@ -8,15 +8,16 @@
 </head>
 <body>
     <div class="bg-gradient"></div>
-    <nav>
+    <nav class="navbar">
         <div class="container">
             <div class="nav-brand">Akib<span class="highlight">Portfolio</span></div>
-            <ul class="nav-menu">
+            <ul class="nav-menu" id="primary-navigation">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#work">Work</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#activity">Activity</a></li>
+                <li><a href="#contact" class="cta">Contact</a></li>
             </ul>
             <div class="social-icons">
                 <a href="https://github.com/Akib177" target="_blank" aria-label="GitHub">
@@ -25,6 +26,11 @@
                     </svg>
                 </a>
             </div>
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </nav>
 
@@ -263,6 +269,47 @@
         </div>
     </section>
 
+    <section id="activity" class="activity">
+        <div class="container">
+            <h2 class="section-title">GitHub Contributions</h2>
+            <div class="section-line"></div>
+            <p class="section-intro">
+                Explore my coding activity by year. Visit my
+                <a href="https://github.com/Akib177" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+                to explore my projects.
+            </p>
+            <div class="contributions-card glass-card">
+                <div class="contributions-controls">
+                    <label for="contribution-year">Select year</label>
+                    <select id="contribution-year" disabled>
+                        <option>Loading years...</option>
+                    </select>
+                    <p class="contributions-summary" id="contributions-summary" aria-live="polite">
+                        Loading contribution history...
+                    </p>
+                </div>
+                <div class="contributions-scroll">
+                    <div class="contributions-chart" id="contributions-chart" role="img" aria-label="GitHub contribution chart">
+                        <div class="contributions-months" id="contributions-months" aria-hidden="true"></div>
+                        <div class="contributions-calendar-body">
+                            <div class="contributions-weekdays" id="contributions-weekdays" aria-hidden="true"></div>
+                            <div class="contributions-grid" id="contributions-grid"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contributions-legend" aria-label="Contribution levels">
+                    <span>Less</span>
+                    <i class="contribution-day level-0" aria-hidden="true"></i>
+                    <i class="contribution-day level-1" aria-hidden="true"></i>
+                    <i class="contribution-day level-2" aria-hidden="true"></i>
+                    <i class="contribution-day level-3" aria-hidden="true"></i>
+                    <i class="contribution-day level-4" aria-hidden="true"></i>
+                    <span>More</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="contact" class="contact">
         <div class="container">
             <h2 class="section-title">let's connect</h2>
@@ -314,5 +361,6 @@
             </div>
         </div>
     </footer>
+    <script src="script.js" defer></script>
 </body>
 </html>

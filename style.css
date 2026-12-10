@@ -62,21 +62,27 @@ body {
 /* Navigation */
 nav {
     background: rgba(13, 13, 13, 0.8);
-    backdrop-filter: blur(20px);
-    padding: 20px 0;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 1rem 1.5rem;
     position: sticky;
     top: 0;
     z-index: 100;
-    border-bottom: 1px solid var(--glass-border);
+    border-bottom: 1px solid #222;
 }
 
 nav .container {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    max-width: 1200px;
+    padding: 0;
+    position: relative;
 }
 
 .nav-brand {
+    position: absolute;
+    left: 0;
     font-size: 1.2rem;
     font-weight: 600;
     color: var(--text-primary);
@@ -90,19 +96,48 @@ nav .container {
 .nav-menu {
     display: flex;
     list-style: none;
-    gap: 40px;
+    align-items: center;
+    gap: 2.5rem;
 }
 
 .nav-menu a {
+    display: block;
+    padding: 0.35rem 0;
     text-decoration: none;
-    color: var(--text-secondary);
+    color: #aaa;
     font-size: 0.95rem;
     font-weight: 500;
-    transition: color 0.3s;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
 }
 
-.nav-menu a:hover {
-    color: var(--text-primary);
+.nav-menu a:hover,
+.nav-menu a:focus-visible {
+    color: #fff;
+    border-bottom-color: var(--accent);
+}
+
+.nav-menu a.cta {
+    padding: 0.45rem 0.8rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+}
+
+.nav-menu a.cta:hover,
+.nav-menu a.cta:focus-visible {
+    color: var(--bg-primary);
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.social-icons {
+    position: absolute;
+    right: 0;
+}
+
+.nav-toggle {
+    display: none;
 }
 
 .social-icons a {
@@ -227,6 +262,7 @@ nav .container {
 /* Sections */
 section {
     padding: 80px 0;
+    scroll-margin-top: 70px;
 }
 
 .section-title {
@@ -473,6 +509,145 @@ section {
     height: 22px;
 }
 
+/* GitHub activity */
+.activity {
+    background: var(--bg-secondary);
+}
+
+.activity .section-intro a {
+    color: var(--accent-blue);
+}
+
+.contributions-card {
+    padding: 24px;
+}
+
+.contributions-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.contributions-controls label {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.contributions-controls select {
+    padding: 8px 32px 8px 12px;
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.contributions-controls select:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+}
+
+.contributions-summary {
+    margin: 0 0 0 auto;
+    color: var(--text-secondary);
+}
+
+.contributions-scroll {
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.contributions-chart {
+    width: max-content;
+    --contribution-cell-size: 12px;
+    --contribution-gap: 3px;
+}
+
+.contributions-months,
+.contributions-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--week-count), var(--contribution-cell-size));
+    column-gap: var(--contribution-gap);
+}
+
+.contributions-months {
+    height: 22px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.contributions-months span {
+    white-space: nowrap;
+}
+
+.contributions-calendar-body {
+    display: flex;
+    gap: 8px;
+}
+
+.contributions-weekdays {
+    display: grid;
+    grid-template-rows: repeat(7, var(--contribution-cell-size));
+    row-gap: var(--contribution-gap);
+    width: 28px;
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    line-height: var(--contribution-cell-size);
+}
+
+.contributions-grid {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, var(--contribution-cell-size));
+    grid-auto-columns: var(--contribution-cell-size);
+    gap: var(--contribution-gap);
+}
+
+.contribution-day {
+    display: block;
+    width: var(--contribution-cell-size, 12px);
+    height: var(--contribution-cell-size, 12px);
+    padding: 0;
+    background: #161b22;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 2px;
+}
+
+.level-1 {
+    background: #0e4429;
+}
+
+.level-2 {
+    background: #006d32;
+}
+
+.level-3 {
+    background: #26a641;
+}
+
+.level-4 {
+    background: #39d353;
+}
+
+.contributions-legend {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 5px;
+    margin-top: 16px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.contributions-legend span:first-child {
+    margin-right: 3px;
+}
+
+.contributions-legend span:last-child {
+    margin-left: 3px;
+}
+
 /* Contact Section */
 .contact {
     background: linear-gradient(180deg, var(--bg-primary), var(--bg-secondary));
@@ -554,11 +729,7 @@ footer {
     .container {
         padding: 0 24px;
     }
-    
-    .nav-menu {
-        gap: 24px;
-    }
-    
+
     .hero-content {
         grid-template-columns: 1fr;
         gap: 48px;
@@ -607,11 +778,77 @@ footer {
 }
 
 @media (max-width: 480px) {
-    .nav-menu {
-        display: none;
-    }
-    
     .section-title {
         font-size: 2rem;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 850px) {
+    .nav-brand {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 767px) {
+    nav .container {
+        justify-content: space-between;
+    }
+
+    .nav-brand {
+        position: static;
+    }
+
+    .social-icons {
+        position: static;
+        margin-left: auto;
+        margin-right: 1rem;
+    }
+
+    .nav-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+        background: transparent;
+        border: 1px solid #333;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .nav-toggle span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: #aaa;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 1rem);
+        left: -1.5rem;
+        right: -1.5rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        padding: 0.5rem 1.5rem 1rem;
+        background: rgba(13, 13, 13, 0.96);
+        border-bottom: 1px solid #222;
+    }
+
+    .nav-menu.is-open {
+        display: flex;
+    }
+
+    .nav-menu a {
+        padding: 0.65rem 0;
+    }
+
+    .nav-menu a.cta {
+        align-self: flex-start;
+        margin-top: 0.25rem;
     }
 }
