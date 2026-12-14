@@ -549,11 +549,6 @@ section {
     outline-offset: 2px;
 }
 
-.contributions-summary {
-    margin: 0 0 0 auto;
-    color: var(--text-secondary);
-}
-
 .contributions-scroll {
     overflow-x: auto;
     padding-bottom: 8px;

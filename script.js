@@ -1,12 +1,14 @@
 const yearSelect = document.getElementById('contribution-year');
-const summary = document.getElementById('contributions-summary');
 const chart = document.getElementById('contributions-chart');
 const monthLabels = document.getElementById('contributions-months');
 const weekdayLabels = document.getElementById('contributions-weekdays');
 const contributionGrid = document.getElementById('contributions-grid');
 const dayInMilliseconds = 24 * 60 * 60 * 1000;
+const contributionRefreshInterval = 60 * 1000;
 const navToggle = document.querySelector('.nav-toggle');
 const navMenu = document.getElementById('primary-navigation');
+let contributionData = null;
+let isLoadingContributions = false;
 
 function closeNavMenu() {
     navMenu.classList.remove('is-open');
@@ -38,7 +40,7 @@ window.addEventListener('resize', () => {
     }
 });
 
-function renderYear(year, totals, contributions) {
+function renderYear(year, contributions) {
     const firstDay = new Date(Date.UTC(year, 0, 1));
     const lastDay = new Date(Date.UTC(year, 11, 31));
     const gridStart = new Date(firstDay);
@@ -81,28 +83,31 @@ function renderYear(year, totals, contributions) {
         cell.className = `contribution-day level-${contribution ? contribution.level : 0}`;
 
         if (date.getUTCFullYear() === year) {
-            const count = contribution ? contribution.count : 0;
             const formattedDate = date.toLocaleDateString('en', {
                 month: 'long',
                 day: 'numeric',
                 year: 'numeric',
                 timeZone: 'UTC'
             });
-            cell.title = `${count} contribution${count === 1 ? '' : 's'} on ${formattedDate}`;
+            cell.title = `${contribution && contribution.level > 0 ? 'Contribution activity' : 'No contribution activity'} on ${formattedDate}`;
         } else {
             cell.setAttribute('aria-hidden', 'true');
         }
 
         contributionGrid.append(cell);
     }
-
-    const count = totals[year];
-    summary.textContent = `${count} contribution${count === 1 ? '' : 's'} in ${year}`;
 }
 
 async function loadContributions() {
+    if (isLoadingContributions) {
+        return;
+    }
+
+    isLoadingContributions = true;
     try {
-        const response = await fetch('https://github-contributions-api.jogruber.de/v4/Akib177?y=all');
+        const response = await fetch('https://github-contributions-api.jogruber.de/v4/Akib177?y=all', {
+            cache: 'no-store'
+        });
         if (!response.ok) {
             throw new Error(`Contribution API returned ${response.status}`);
         }
@@ -120,6 +125,7 @@ async function loadContributions() {
             throw new Error('Contribution API returned no years');
         }
 
+        const selectedYear = Number(yearSelect.value);
         yearSelect.replaceChildren();
         years.forEach(year => {
             const option = document.createElement('option');
@@ -129,15 +135,23 @@ async function loadContributions() {
         });
 
         yearSelect.disabled = false;
-        yearSelect.value = years[years.length - 1];
-        renderYear(Number(yearSelect.value), data.total, data.contributions);
-        yearSelect.addEventListener('change', () => {
-            renderYear(Number(yearSelect.value), data.total, data.contributions);
-        });
+        yearSelect.value = years.includes(selectedYear)
+            ? String(selectedYear)
+            : String(years[years.length - 1]);
+        contributionData = data.contributions;
+        renderYear(Number(yearSelect.value), contributionData);
     } catch (error) {
         console.error('Unable to load GitHub contributions.', error);
-        summary.textContent = 'Could not load contributions. Please try again later.';
+    } finally {
+        isLoadingContributions = false;
     }
 }
 
+yearSelect.addEventListener('change', () => {
+    if (contributionData) {
+        renderYear(Number(yearSelect.value), contributionData);
+    }
+});
+
 loadContributions();
+window.setInterval(loadContributions, contributionRefreshInterval);
